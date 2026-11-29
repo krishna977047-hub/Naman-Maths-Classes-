@@ -18,7 +18,17 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
+      - run: |
+          mkdir -p lib/models lib/services lib/screens android/app/src/main
+          mv -f main.dart lib/ 2>/dev/null || true
+          mv -f student.dart lib/models/ 2>/dev/null || true
+          mv -f db_helper.dart whatsapp_service.dart lib/services/ 2>/dev/null || true
+          mv -f home_screen.dart add_edit_student_screen.dart student_detail_screen.dart lib/screens/ 2>/dev/null || true
+          mv -f AndroidManifest.xml android/app/src/main/ 2>/dev/null || true
       - run: flutter create . --project-name naman_maths_classes
+      - run: |
+          sed -i 's/id "org.jetbrains.kotlin.android" version "[^"]*"/id "org.jetbrains.kotlin.android" version "1.9.24"/g' android/settings.gradle || true
+          sed -i 's/ext.kotlin_version = .*/ext.kotlin_version = "1.9.24"/g' android/build.gradle || true
       - run: flutter pub get
       - run: flutter build apk --release
       - name: Upload APK
